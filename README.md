@@ -1,50 +1,76 @@
-# Test NextStep lokalt
 
-## Om NextStep
+# Test NextStep Locally
 
-NextStep er udviklet som en del af mit bachelorprojekt med afsæt i mit praktikophold hos Knowit og samarbejdet med HackYourFuture (HYF).
+## About NextStep
 
-Formålet er at undersøge, hvordan en digital løsning kan hjælpe HYF's trainees og graduates med at forberede sig på deres første job inden for tech i Danmark.
+NextStep was developed as part of my bachelor's project, based on my internship at Knowit and my collaboration with HackYourFuture (HYF).
 
-Applikationen fungerer som et personligt arbejdsrum med et karriereorienteret roadmap, der skal skabe struktur, overblik og synlig fremgang. Brugeren kan tilgå vejledning, gennemføre opgaver i eget tempo og følge sin udvikling.
+The goal is to explore how a digital solution can help HYF trainees and graduates prepare for their first job in tech in Denmark.
 
-NextStep er en MVP med fokus på at afprøve konceptet og dets kernefunktionalitet. Indholdet i roadmappets enkelte steps og tasks er foreløbigt eksempelindhold, som kræver yderligere research og faglig kvalificering. Fokus i denne testrunde er derfor applikationens funktionalitet frem for kvaliteten af det konkrete indhold.
+The application provides a personal workspace with a career roadmap that helps users stay organized, track their progress, and see what they have completed. Users can access guidance and complete tasks at their own pace.
 
-## Sådan starter du appen
+NextStep is an MVP (Minimum Viable Product) focused on testing the concept and its core features. The content in the roadmap steps and tasks is currently placeholder content and needs further research and improvement.
 
-Du skal have Docker installeret og kørende på din computer.
+**This test focuses on whether the application works as expected, not on evaluating the roadmap content or visual design.**
 
-1. Åbn `.env.example` i projektmappen, og følg instruktionerne i filen. Du skal ende med din egen `.env` ved siden af `docker-compose.yml`.
-2. Åbn en terminal i projektmappen, og kør:
+## How to Start the Application
+
+You need to have Docker installed and running on your computer.
+
+1. Open `.env.example` in the project folder and follow the instructions in the file. You should end up with your own `.env` file next to `docker-compose.yml`.
+
+2. Open a terminal in the project folder and run:
 
    ```bash
    docker compose up --build
    ```
 
-3. Når appen er startet, skal du åbne [localhost:5173](http://localhost:5173).
+3. Once the application is running, open [http://localhost:5173](http://localhost:5173) in your browser.
 
-## Prøv appen
+## Test the Application
 
-Der er allerede indsamlet feedback på konceptet fra andre virksomheder. Prøv nedenstående forløb, og tjek, om funktionerne virker som beskrevet. De korte forløb er bevidste. Det skal føles let at komme i gang og ligetil at bruge appen. Feedback og idéer er stadig meget velkomne.
+The concept has already received feedback from other companies.
 
-### 1. Opret en bruger og log ind
+Please follow the steps below and check whether the features work as described. The tasks are intentionally short because the application is designed to be simple and easy to use.
 
-Opret en konto med fiktive testoplysninger, og log ind med den nye konto. Du skal lande på dashboardet.
+Feedback and suggestions are still very welcome!
 
-### 2. Ændr dine brugeroplysninger
+### 1. Create an Account and Log In
 
-Åbn **Profile**, ændr fx dit kaldenavn, og gem. Genindlæs siden, og tjek, at det nye kaldenavn stadig vises på profilen.
+Create an account using fictional test information, then log in with your new account.
 
-### 3. Slå totrinslogin til (valgfrit)
+You should be taken to the dashboard.
 
-Hvis du har en authenticator-app, så start opsætningen på **Profile**, scan QR-koden, og bekræft med en engangskode. Tjek, at profilen viser, at totrinslogin er slået til. Spring trinnet over, hvis du ikke har en authenticator-app.
+### 2. Update Your Profile
 
-### 4. Gem fremgang i roadmapen
+Open **Profile**, change something such as your nickname, and save your changes.
 
-Åbn **Roadmap → Details**, vælg trin 3, og sæt flueben ved et par opgaver. Log ud, og log derefter ind igen. Hvis du slog totrinslogin til, skal du også indtaste en frisk engangskode. Gå tilbage til trin 3, og tjek, at fluebenene stadig er der.
+Refresh the page and check that your updated nickname is still displayed.
 
-Hvis noget går galt eller føles uklart, så skriv gerne, hvilket trin du var på, hvad du forventede, og hvad der skete.
+### 3. Enable Two-Factor Authentication (Optional)
 
-## Stop appen
+If you have an authenticator app, go to **Profile** and start the two-factor authentication setup.
 
-Tryk `Ctrl+C` i terminalen, og kør `docker compose down`.
+Scan the QR code and enter the one-time code to confirm.
+
+Check that your profile shows that two-factor authentication is enabled.
+
+Skip this step if you don't have an authenticator app.
+
+### 4. Save Your Roadmap Progress
+
+Open **Roadmap → Details**, select **Step 3**, and check off a few tasks.
+
+Log out and then log back in. If you enabled two-factor authentication, enter a new one-time code when prompted.
+
+Return to Step 3 and check that your completed tasks are still checked.
+
+If something goes wrong or is unclear, please note which step you were on, what you expected to happen, and what actually happened.
+
+## How to Stop the Application
+
+Press `Ctrl+C` in the terminal, then run:
+
+```bash
+docker compose down
+```
