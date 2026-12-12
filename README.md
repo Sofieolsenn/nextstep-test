@@ -1,25 +1,15 @@
 
 # Test NextStep Locally
 
-<br>
-
 ## About NextStep
 
 NextStep was developed as part of my bachelor's project, based on my internship at Knowit and my collaboration with HackYourFuture (HYF).
 
-<br>
-
 The goal is to explore how a digital solution can help HYF trainees and graduates prepare for their first job in tech in Denmark.
-
-<br>
 
 The application provides a personal workspace with a career roadmap that helps users stay organized, track their progress, and see what they have completed. Users can access guidance and complete tasks at their own pace.
 
-<br>
-
 NextStep is an MVP (Minimum Viable Product) focused on testing the concept and its core features. The content in the roadmap steps and tasks is currently placeholder content and needs further research and improvement.
-
-<br>
 
 **This test focuses on whether the application works as expected, not on evaluating the roadmap content or visual design.**
 
