@@ -1,0 +1,89 @@
+/* On computers, the timeline is sticky at the top. scroll-padding-top tells the browser to keep 190px free at the top
+   every time it scrolls to something, for example when the timeline links to a card, or when a card gets focus with Tab.
+   Without it, the card could be hidden behind the timeline (WCAG 2.4.11).
+   It is set on html, because the whole page is what scrolls, and :has makes it only apply when the overview is shown */
+html:has(.roadmap-overview) {
+  scroll-padding-top: 190px;
+}
+
+/* The timeline and the content under each other, with space between them */
+.roadmap-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* The guide on the left and the cards on the right.
+   The cards column is at most 650px, and the whole group is centered under the timeline */
+.roadmap-overview-content {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 650px);
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-3xl);
+}
+
+/* The cards under each other, with a line on the left that separates them from the guide */
+.roadmap-overview-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding-left: var(--space-2xl);
+  border-left: 1px solid var(--color-border);
+}
+
+/* The link back to the top: a gray pill with an arrow before the text */
+.roadmap-back-to-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: fit-content;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-heading);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+}
+
+.roadmap-back-to-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The timeline stays at the top of the screen when the user scrolls.
+   z-index keeps it above the cards that scroll under it */
+.roadmap-overview-timeline {
+  position: sticky;
+  top: var(--space-lg);
+  z-index: 1;
+}
+
+/* The guide stays under the timeline when the user scrolls.
+   202px is the space for the timeline above it: 16px from the top + 162px timeline + 24px space */
+.roadmap-overview-guide {
+  position: sticky;
+  top: 202px;
+}
+
+/* Tablets and phones: nothing is sticky, because it would take up too much of the screen.
+   The guide goes above the cards, without the line between them */
+@media (max-width: 1024px) {
+  html:has(.roadmap-overview) {
+    scroll-padding-top: 0;
+  }
+
+  .roadmap-overview-timeline,
+  .roadmap-overview-guide {
+    position: static;
+  }
+
+  .roadmap-overview-content {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-overview-cards {
+    padding-left: 0;
+    border-left: none;
+  }
+}

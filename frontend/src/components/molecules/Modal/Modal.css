@@ -1,0 +1,26 @@
+/* The box in the middle.
+   margin: auto centers the dialog. It is needed because index.css sets margin: 0 on everything */
+.modal {
+  margin: auto;
+  width: calc(100% - 2 * var(--space-lg));
+  max-width: 420px;
+  padding: var(--space-xl);
+  border: none;
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* The layer behind the modal (made by the browser): makes the page a bit darker and blurs it */
+.modal::backdrop {
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(4px);
+}
+
+/* The buttons: on the right, side by side */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}

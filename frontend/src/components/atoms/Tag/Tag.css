@@ -1,0 +1,76 @@
+/* What all tags have in common */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: fit-content;
+  border-radius: var(--radius-pill);
+  /* A thin border in the same color as the text, but see-through, so every tag stands out a bit from the background.
+     color-mix mixes the text color (currentColor) with transparent: 25% text color and 75% see-through */
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  font-family: var(--font-body);
+}
+
+/* The icon (if there is one): lucide icons have a bit of empty space inside them.
+   Moving the icon a little to the left and away from the text makes the spacing look balanced */
+.tag svg {
+  margin-left: -2px;
+  margin-right: 2px;
+}
+
+/* The looks */
+.tag-light {
+  background-color: var(--color-tag-light-background);
+  color: var(--color-tag-light-text); /* contrast 5.2:1 */
+}
+
+.tag-medium {
+  background-color: var(--color-tag-medium-background);
+  color: var(--color-tag-medium-text); /* contrast 10.6:1 */
+}
+
+.tag-dark {
+  background-color: var(--color-tag-dark-background);
+  color: var(--color-tag-dark-text); /* contrast 14.2:1 */
+}
+
+/* Green, for steps that are completed. The same green as the success toast, but it can be changed on its own */
+.tag-completed {
+  background-color: var(--color-tag-completed-background);
+  color: var(--color-tag-completed-text); /* contrast 5.1:1 */
+}
+
+/* The sizes: text, padding and icon get bigger together */
+.tag-sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.75rem;
+}
+
+.tag-sm svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tag-md {
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+}
+
+.tag-md svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tag-lg {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-small);
+}
+
+.tag-lg svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tag-shadow{
+    box-shadow: var(--shadow-strong);
+}

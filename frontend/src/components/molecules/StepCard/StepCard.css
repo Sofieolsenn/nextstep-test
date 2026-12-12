@@ -1,0 +1,73 @@
+/* The status tag and the card under each other. max-width keeps the card from getting too wide on big screens.
+   On computers, the space above a card when the page scrolls to it comes from scroll-padding-top in RoadmapOverview.css */
+.step-card-item {
+  max-width: 610px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* The white card with the text on the left and the gray box on the right.
+   The whole card is a link, so text-decoration: none removes the line under the text */
+.step-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+  text-decoration: none;
+}
+
+/* Up next: a dashed border, like in the design */
+.step-card-up_next {
+  border-style: dashed;
+}
+
+/* The text on the left */
+.step-card-text {
+  padding: var(--space-lg);
+}
+
+/* The small number at the top, for example "01" */
+.step-card-number {
+  font-size: var(--font-size-small);
+  margin-bottom: var(--space-lg);
+}
+
+/* "9/10 tasks" at the bottom */
+.step-card-count {
+  margin-top: var(--space-xl);
+  font-size: var(--font-size-small);
+}
+
+/* The gray box on the right, with "View task" at the bottom */
+.step-card-image {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-lg);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Tablets: the card fills the whole width. Nothing is sticky, so when the timeline links to a card, it stops close to the top */
+@media (max-width: 1024px) {
+  .step-card-item {
+    max-width: none;
+    scroll-margin-top: var(--space-lg);
+  }
+}
+
+/* Phones: the gray box goes under the text */
+@media (max-width: 500px) {
+  .step-card {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card-image {
+    height: 120px;
+  }
+}

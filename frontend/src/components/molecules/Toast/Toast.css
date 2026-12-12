@@ -1,0 +1,82 @@
+/* The toast: fixed in the bottom right corner, on top of the page */
+.toast {
+  position: fixed;
+  right: var(--space-xl);
+  bottom: var(--space-xl);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 360px;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* The text uses the heading color for good contrast */
+.toast p {
+  color: var(--color-heading);
+}
+
+/* All icons in a toast have the same size */
+.toast svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-heading);
+}
+
+/* The icon on the left sits in a round, light background.
+   padding makes the circle bigger than the icon (box-sizing: border-box, so 36px includes the padding) */
+.toast .toast-icon {
+  width: 36px;
+  height: 36px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-pill);
+}
+
+/* The colors for each variant: a colored icon on the light version of the color.
+   The border stays light gray, the background white and the text dark */
+.toast-success .toast-icon {
+  color: var(--color-success-icon);
+  background-color: var(--color-success-light);
+}
+
+.toast-error .toast-icon {
+  color: var(--color-error-icon);
+  background-color: var(--color-error-light);
+}
+
+/* Neutral uses the purple of the platform instead of blue, so it fits the other colors. Contrast 9.4:1 */
+.toast-neutral .toast-icon {
+  color: var(--color-toast-neutral-icon);
+  background-color: var(--color-toast-neutral-icon-background);
+}
+
+/* The close button: only an icon, without the browser's normal button styling */
+.toast-close {
+  display: flex;
+  margin-left: auto;
+  padding: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-small);
+  background: none;
+  cursor: pointer;
+}
+
+/* The close icon: light gray, so it is less important than the message */
+.toast-close svg {
+  color: var(--color-icon-muted);
+}
+
+/* Phones: above the bottom bar, and almost the full width */
+@media (max-width: 500px) {
+  .toast {
+    right: var(--space-lg);
+    left: var(--space-lg);
+    bottom: 100px;
+    max-width: none;
+  }
+}

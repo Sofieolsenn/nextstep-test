@@ -1,0 +1,66 @@
+/* The row of steps and the chosen step under each other */
+.roadmap-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* The row of steps. If the screen is too narrow, the row scrolls sideways.
+   padding gives room for the thick border of the selected step, so it is not cut off */
+.roadmap-details-steps {
+  /* The height of the row with its steps. Before the steps arrive from Flask, the row is empty,
+     so without it, the row would grow when they arrive and push everything under it down (a layout shift) */
+  min-height: 145px;
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  padding: var(--space-xs);
+}
+
+/* The hint under the steps, like the hint under the timeline on the overview.
+   It is always shown, because the row of steps also scrolls on computers */
+.roadmap-details-hint {
+  margin-top: var(--space-sm);
+  font-size: 0.75rem;
+}
+
+/* The chosen step on the left and the notes on the right.
+   minmax(0, 1fr) lets the card take the rest of the width, and the notes are 360px.
+   align-items: start keeps the notes from stretching to the same height as the card */
+.roadmap-details-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+/* Tablets and phones: the notes go under the card */
+@media (max-width: 1024px) {
+  .roadmap-details-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The white card with the chosen step */
+.roadmap-details-card {
+  padding: var(--space-2xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+}
+
+/* The list of tasks under the step description */
+.roadmap-details-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  list-style: none;
+}
+
+/* Phones: a bit less space inside the card */
+@media (max-width: 500px) {
+  .roadmap-details-card {
+    padding: var(--space-lg);
+  }
+}

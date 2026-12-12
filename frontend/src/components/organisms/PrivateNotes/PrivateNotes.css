@@ -1,0 +1,81 @@
+/* The box around "All notes", like the box around the guide on the overview, but without a background color */
+.private-notes-all {
+  margin-top: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+}
+
+/* "All notes" and the arrow on one line. list-style: none removes the browser's own small triangle */
+.private-notes-all summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg) var(--space-xl);
+  list-style: none;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Safari shows its own triangle in another way, so it is removed here too */
+.private-notes-all summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The arrow turns upside down when the notes are open */
+.private-notes-all[open] .private-notes-arrow {
+  transform: rotate(180deg);
+}
+
+/* The notes under each other, inside the box. The gap is big enough for the tape between the notes,
+   and the space at the top gives room for the tape on the first note */
+.private-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+/* The box for adding a note, with everything in the middle. It has the same light border as "All notes".
+   It is a button, so border, background and font are set here, so it does not look like the browser's own button */
+.private-notes-add {
+  /* A button is only as wide as its text by default, so width: 100% makes it fill the column */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-3xl) var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: none;
+  font-family: var(--font-body);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The gray circle with the plus */
+.private-notes-add-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-placeholder);
+  color: var(--color-heading);
+}
+
+.private-notes-add-title {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
+/* "Just so you don't forget the small things." under the title, the smallest text */
+.private-notes-add-text {
+  font-size: 0.75rem;
+  color: var(--color-text);
+}

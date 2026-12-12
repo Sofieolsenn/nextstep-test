@@ -1,0 +1,77 @@
+/* One task: the checkbox on the left and the title and description on the right */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+}
+
+/* An open task gets a gray background.
+   :has checks if the task has an open details element inside it */
+.task-item:has(details[open]) {
+  background-color: var(--color-surface);
+}
+
+/* The checkbox a little lower, so it lines up with the title */
+.task-item .checkbox {
+  margin-top: 2px;
+}
+
+/* The details element takes up the rest of the width */
+.task-item-details {
+  flex: 1;
+}
+
+/* The title, the status and the arrow on one line.
+   list-style: none removes the browser's own small triangle */
+.task-item-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari shows its own triangle in another way, so it is removed here too */
+.task-item-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.task-item-title {
+  display: block;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+}
+
+/* "Completed" or "Not completed" under the title */
+.task-item-status {
+  display: block;
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+}
+
+/* The arrow on the right. It turns upside down when the task is open */
+.task-item-arrow {
+  flex-shrink: 0;
+  color: var(--color-heading);
+}
+
+.task-item-details[open] .task-item-arrow {
+  transform: rotate(180deg);
+}
+
+.task-item-description {
+  margin-top: var(--space-lg);
+}
+
+/* Phones: a bit less space inside the task */
+@media (max-width: 500px) {
+  .task-item {
+    padding: var(--space-md) var(--space-lg);
+  }
+}

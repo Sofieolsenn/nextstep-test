@@ -1,0 +1,42 @@
+/* What all buttons have in common */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  /* Only as wide as the content, also inside a flex column */
+  width: fit-content;
+  padding: var(--space-md) var(--space-xl);
+  /* A border on all buttons, but transparent, so a button with a visible border is not bigger than the others */
+  border: 2px solid transparent;
+  border-radius: var(--radius-large);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  /* No underline, so a link with the button classes looks like a button */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* All icons in buttons have the same size, so the design stays consistent */
+.button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Primary: dark, for the main action */
+.button-primary {
+  background-color: var(--color-button-primary-background);
+  color: var(--color-button-primary-text);
+}
+
+/* Secondary: only an outline, for less important actions */
+.button-secondary {
+  border-color: var(--color-button-secondary-border);
+  background-color: transparent;
+  color: var(--color-button-secondary-text);
+}
+
+/* Light: light gray, for actions next to a primary button, for example "Learn more" */
+.button-light {
+  background-color: var(--color-button-light-background);
+  color: var(--color-button-light-text);
+}

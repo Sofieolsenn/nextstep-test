@@ -1,0 +1,15 @@
+/* "STEP 02" on the left and "2 of 4 done" on the right */
+.step-intro-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+/* "STEP 02" in small, bold capital letters */
+.step-intro-label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  color: var(--color-heading);
+}

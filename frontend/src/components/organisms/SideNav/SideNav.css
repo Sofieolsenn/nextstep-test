@@ -1,0 +1,189 @@
+/* The menu stays on the left and fills the whole height of the screen,
+   also when the page next to it scrolls */
+.side-nav {
+  position: sticky;
+  top: 0;
+  /* Keeps the menu on top of the page content, also content that is turned with transform (like the info cards) */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  height: 100vh;
+  flex-shrink: 0;
+  padding: var(--space-lg);
+  background-color: var(--color-card);
+  border-right: 1px solid var(--color-border-light);
+}
+
+/* Logo placeholder */
+.side-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border-light);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
+.side-nav-logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-large);
+  background-color: var(--color-placeholder);
+}
+
+/* The links */
+.side-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.side-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-large);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Hover: a very light lavender, so it is clearly lighter than the page we are on */
+.side-nav-link:hover {
+  background-color: var(--color-nav-hover);
+}
+
+/* The logout button looks like the links: remove the browser's normal button styling */
+.side-nav-logout {
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* The page we are on (NavLink adds the class "active" by itself) */
+.side-nav-link.active {
+  background-color: var(--color-nav-selected);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The bottom of the menu. margin-top: auto pushes it all the way down */
+.side-nav-bottom {
+  margin-top: auto;
+}
+
+.side-nav-private {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.side-nav-name {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Tablets: the menu stays on the left, but is narrower and simpler */
+@media (max-width: 1024px) {
+  .side-nav {
+    width: 140px;
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  /* Hide the icons, the logo box, "Only you can see this" and "Personal workspace" */
+  .side-nav-link svg,
+  .side-nav-logo-box,
+  .side-nav-bottom .small-text {
+    display: none;
+  }
+
+  /* Smaller text */
+  /* padding-left lines the logo up with the text in the links */
+  .side-nav-logo {
+    font-size: var(--font-size-h4);
+    padding-left: var(--space-md);
+  }
+
+  .side-nav-link,
+  .side-nav-name {
+    font-size: var(--font-size-small);
+  }
+
+  .side-nav-link {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* The line above the name (on computers it is under "Only you can see this", which is hidden here) */
+  .side-nav-bottom {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  /* padding-left lines the name up with the logo and the links */
+  .side-nav-name {
+    padding-left: var(--space-md);
+  }
+}
+
+/* Phones: the menu becomes a bar at the bottom of the screen.
+   The tablet rules above also apply here, so some of them are changed back below */
+@media (max-width: 500px) {
+  .side-nav {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: var(--space-xs);
+    border-right: none;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  /* Hide the logo and the box at the bottom on small screens */
+  .side-nav-logo,
+  .side-nav-bottom {
+    display: none;
+  }
+
+  /* The links side by side */
+  .side-nav-links {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* The icon above the text, and a bit smaller.
+     flex: 1 gives all five the same width, so they fit on narrow phones too */
+  .side-nav-link {
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-xs);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Show the icons again (they are hidden on tablets) */
+  .side-nav-link svg {
+    display: block;
+  }
+
+  /* Hide the logout button on small screens */
+  .side-nav-logout {
+    display: none;
+  }
+}

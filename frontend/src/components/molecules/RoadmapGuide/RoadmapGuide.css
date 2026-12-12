@@ -1,0 +1,70 @@
+/* The box around the guide. It is kept small, so it does not take too much attention */
+.roadmap-guide {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-light);
+}
+
+/* The top row that opens and closes the guide */
+.roadmap-guide-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-xl);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Hides the small triangle that Safari shows next to a summary */
+.roadmap-guide-header::-webkit-details-marker {
+  display: none;
+}
+
+/* The gray info icon */
+.roadmap-guide-info {
+  width: 18px;
+  height: 18px;
+  color: var(--color-guide-icon);
+}
+
+/* The title "Guide". The margin from the global h2 is removed, so it is centered with the icons */
+.roadmap-guide-title {
+  margin: 0;
+  font-size: var(--font-size-h4);
+}
+
+/* The arrow on the right. It points up when the guide is open */
+.roadmap-guide-chevron {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--color-text);
+}
+
+.roadmap-guide[open] .roadmap-guide-chevron {
+  transform: rotate(180deg);
+}
+
+/* The text at the top of the guide */
+.roadmap-guide-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+/* One status row: the tag on the left and the text on the right */
+.roadmap-guide-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+/* All the text in the guide. Smaller than normal text, so the guide does not take too much attention */
+.roadmap-guide-text {
+  font-size: var(--font-size-small);
+}

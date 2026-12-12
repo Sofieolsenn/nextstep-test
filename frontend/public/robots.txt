@@ -1,0 +1,8 @@
+# Tells search engines which pages they may show in search results.
+# The public pages may be shown. The private pages need a login, so there is nothing to show from them.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /roadmap
+Disallow: /resources
+Disallow: /profile

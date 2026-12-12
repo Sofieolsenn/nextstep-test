@@ -1,0 +1,53 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      # Share the code, so Vite sees my changes
+      - ./frontend:/app
+      # But keep the container's own node_modules (the Mac's version would not work in Linux)
+      - /app/node_modules
+    environment:
+      # Inside Docker, Flask is not on localhost:5001, but on the "backend" service
+      API_URL: http://backend:5001
+      # Make Vite notice file changes inside Docker on a Mac
+      VITE_USE_POLLING: "true"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./backend:/app
+    env_file: .env
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      # Create the tables and the test data automatically,
+      # but only the first time (when the database volume is empty)
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    environment:
+      PMA_HOST: mariadb
+    ports:
+      - "8081:80"
+    depends_on:
+      - mariadb
+
+volumes:
+  mariadb_data:

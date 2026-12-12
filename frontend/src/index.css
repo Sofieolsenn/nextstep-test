@@ -1,0 +1,162 @@
+@import "./variables.css";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: var(--font-body);
+}
+
+/* Links to a place on the page, for example "Back to top", glide there instead of jumping.
+   Only if the user has not asked the system to reduce motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+h1.display {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  line-height: var(--line-height-heading);
+  margin-bottom: var(--heading-spacing);
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  line-height: var(--line-height-heading);
+  margin-bottom: var(--heading-spacing);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  line-height: var(--line-height-heading);
+  margin-bottom: var(--heading-spacing);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  line-height: var(--line-height-heading);
+  margin-bottom: var(--heading-spacing-small);
+}
+
+h4 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  line-height: var(--line-height-heading);
+  margin-bottom: var(--heading-spacing-small);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+a {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+.small-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+/* Wraps all private pages (see ProtectedRoute in App.jsx).
+   z-index: 0 keeps the dots behind the content, but in front of the body's background color */
+.private-layout {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* The page next to the menu takes up the rest of the width */
+.private-content {
+  flex: 1;
+  /* Lets the page get narrower than wide content inside it, for example the timeline.
+     Without it, the whole page would scroll sideways instead of only the timeline */
+  min-width: 0;
+  padding: var(--space-4xl);
+}
+
+/* Tablets: a bit less space around the page */
+@media (max-width: 1024px) {
+  .private-content {
+    padding: var(--space-2xl);
+  }
+}
+
+/* The dotted background: a layer fixed to the screen, so it stays still while the page scrolls */
+.private-layout::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-dots) 1px, transparent 1px);
+  background-size: var(--dot-spacing) var(--dot-spacing);
+}
+
+/* Phones: extra space at the bottom, so the menu bar does not cover the page */
+@media (max-width: 500px) {
+  .private-content {
+    padding: var(--space-xl) var(--space-lg) 100px;
+  }
+}
+
+/* Tape at the top of a card. Add the class "taped" to any card.
+   The tape effect was made with AI (Claude).
+   ::before adds an extra element without extra HTML. It is a small, see-through strip
+   that sits halfway over the top edge, in the middle, so it looks like tape holding the card.
+   It turns together with the card, because it is placed on the card.
+   It is only decoration, so screen readers do not read it. */
+.taped {
+  position: relative;
+}
+
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 18px;
+  background-color: var(--color-tape);
+}
+
+/* Tilt: the whole card turns a little, so it looks like a note.
+   Add the class "tilt-left" or "tilt-right" to any card */
+.tilt-left {
+  transform: rotate(-1.5deg);
+}
+
+.tilt-right {
+  transform: rotate(1.5deg);
+}

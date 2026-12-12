@@ -1,0 +1,39 @@
+/* One step: the number, the title and the status under each other.
+   flex: 1 0 140px makes all steps equally wide, but never narrower than 140px */
+.step-tab {
+  flex: 1 0 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The selected step: a thicker, darker border.
+   The border stays 1px and box-shadow adds 1px more outside it.
+   A box-shadow takes up no space, so the text does not move when a step is selected */
+.step-tab-selected {
+  border-color: var(--color-border-selected);
+  box-shadow: 0 0 0 1px var(--color-border-selected);
+}
+
+/* The small number at the top, for example "01" */
+.step-tab-number {
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+}
+
+/* The title takes up the free space, so the status tags line up at the bottom */
+.step-tab-title {
+  flex: 1;
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+}

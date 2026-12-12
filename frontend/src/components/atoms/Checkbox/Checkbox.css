@@ -1,0 +1,48 @@
+/* The checkbox and its text on one line */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-heading);
+}
+
+/* Clicking the text also ticks the box, so show a hand cursor on both */
+.checkbox input,
+.checkbox label {
+  cursor: pointer;
+}
+
+/* The box: remove the browser's own look, so it can match Tag and Button */
+.checkbox input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 2px solid var(--color-checkbox-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-checkbox-background);
+}
+
+/* Ticked: dark like the dark tag, with a white check mark (a small SVG drawing) */
+.checkbox input:checked {
+  background-color: var(--color-checkbox-checked);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-size: 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* A clear outline when the checkbox is reached with the keyboard (Tab) */
+.checkbox input:focus-visible {
+  outline: 2px solid var(--color-checkbox-focus);
+  outline-offset: 2px;
+}
+
+/* Locked, for example while a checkmark is being saved: a bit see-through and a waiting cursor */
+.checkbox input:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

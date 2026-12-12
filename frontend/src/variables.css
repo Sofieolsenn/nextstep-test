@@ -1,0 +1,192 @@
+/* Only the weights the platform uses: 400, 500 and 600, without italic */
+@import url("https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap");
+
+:root {
+  /* The colors are built in two layers:
+     1. The palette: every color is written once. The name says what the color is, not what it is used for.
+        Components never use the palette directly.
+     2. The roles: one variable for each thing that has a color, for example headings or the primary button.
+        Each role points to a color in the palette.
+     Change a role to change only that thing. Change a palette color to change everything that uses it.
+     The purple palette was made on 21 November 2026. Plum #3c284b comes from a palette on coolors.co */
+
+  /* ===== Layer 1: the palette ===== */
+  --palette-plum: #3c284b;
+  --palette-plum-gray: #685f73;
+  --palette-plum-gray-light: #918899;
+  --palette-lavender: #b5aed0;
+  --palette-lavender-light: #e0d6f2;
+  --palette-lavender-lighter: #ebe3f5;
+  --palette-lavender-lightest: #f3eef9;
+  --palette-lavender-gray-dark: #ddd3e0;
+  --palette-lavender-gray: #e5dfea;
+  --palette-lavender-gray-light: #eee9f1;
+  --palette-pink-white: #f8f4f6;
+  --palette-warm-white: #fffdfe;
+  --palette-white: #ffffff;
+  --palette-yellow: #f0e2a8;
+  --palette-yellow-light: #fff6d9;
+  --palette-yellow-see-through: rgba(240, 226, 178, 0.7);
+  --palette-red-dark: #b42318;
+  --palette-red: #d92d20;
+  --palette-red-light: #fee4e2;
+  --palette-green-dark: #067647;
+  --palette-green: #079455;
+  --palette-green-light: #dcfae6;
+  --palette-black-see-through: rgba(0, 0, 0, 0.3);
+
+  /* ===== Layer 2: the roles ===== */
+
+  /* The page: the background and the dots on it */
+  --color-background: var(--palette-pink-white);
+  --color-dots: var(--palette-lavender-gray-dark);
+  --dot-spacing: 20px;
+
+  /* Text */
+  --color-heading: var(--palette-plum);
+  --color-text: var(--palette-plum-gray);
+  /* Text on dark backgrounds, for example the primary button and the dark tag */
+  --color-text-on-dark: var(--palette-white);
+  /* Small icons that are less important, for example the close icon in a toast.
+     The lightest color that still has a contrast of 3:1 on the cards, which WCAG requires for icons */
+  --color-icon-muted: var(--palette-plum-gray-light);
+
+  /* Cards and boxes */
+  /* The background of cards, the timeline and the menu */
+  --color-card: var(--palette-warm-white);
+  /* Light lavender boxes, for example the gray box on the step cards */
+  --color-surface: var(--palette-lavender-lighter);
+  /* An even lighter lavender, for boxes that should not take too much attention, for example the guide */
+  --color-surface-light: var(--palette-lavender-lightest);
+
+  /* Borders */
+  --color-border: var(--palette-lavender-gray);
+  --color-border-light: var(--palette-lavender-gray-light);
+  --color-border-selected: var(--palette-lavender);
+
+  /* Buttons: one variable for each part of each button */
+  --color-button-primary-background: var(--palette-plum);
+  --color-button-primary-text: var(--palette-white);
+  --color-button-secondary-border: var(--palette-plum);
+  --color-button-secondary-text: var(--palette-plum);
+  --color-button-light-background: var(--palette-lavender-gray);
+  --color-button-light-text: var(--palette-plum);
+
+  /* Tags: one variable for the background and one for the text of each tag */
+  --color-tag-light-background: var(--palette-warm-white);
+  --color-tag-light-text: var(--palette-plum-gray);
+  --color-tag-medium-background: var(--palette-lavender-gray);
+  --color-tag-medium-text: var(--palette-plum);
+  --color-tag-dark-background: var(--palette-plum);
+  --color-tag-dark-text: var(--palette-white);
+  --color-tag-completed-background: var(--palette-green-light);
+  --color-tag-completed-text: var(--palette-green-dark);
+
+  /* The timeline on the roadmap overview: the line between the circles, and the circles for each status */
+  --color-timeline-line: var(--palette-lavender-gray);
+  --color-timeline-line-filled: var(--palette-lavender);
+  --color-timeline-circle-completed: var(--palette-lavender);
+  --color-timeline-circle-completed-text: var(--palette-plum);
+  --color-timeline-circle-current: var(--palette-plum);
+  --color-timeline-circle-current-text: var(--palette-white);
+  --color-timeline-circle-upcoming: var(--palette-lavender-lighter);
+  --color-timeline-circle-upcoming-text: var(--palette-plum-gray);
+
+  /* The checkbox on the tasks */
+  --color-checkbox-background: var(--palette-warm-white);
+  --color-checkbox-border: var(--palette-plum);
+  --color-checkbox-checked: var(--palette-plum);
+  --color-checkbox-focus: var(--palette-plum);
+
+  /* The input fields in the forms */
+  --color-input-background: var(--palette-warm-white);
+  --color-input-border: var(--palette-lavender-gray);
+  --color-input-border-focus: var(--palette-lavender);
+  --color-input-text: var(--palette-plum);
+
+  /* The menu: the hover, and the page we are on */
+  --color-nav-hover: var(--palette-lavender-lightest);
+  --color-nav-selected: var(--palette-lavender-light);
+
+  /* The tabs Overview and Details: the background behind them, and the chosen tab */
+  --color-tabs-background: var(--palette-lavender-lighter);
+  --color-tab-selected: var(--palette-warm-white);
+
+  /* The neutral toast, for example "You have logged out" */
+  --color-toast-neutral-icon: var(--palette-plum);
+  --color-toast-neutral-icon-background: var(--palette-lavender-light);
+
+  /* Placeholders: gray shapes where a logo, an avatar or an image can be added later */
+  --color-placeholder: var(--palette-lavender-gray);
+  --color-placeholder-dark: var(--palette-lavender);
+  /* The white ring around the avatar on the profile page */
+  --color-avatar-border: var(--palette-warm-white);
+
+  /* The info icon in the guide on the roadmap overview */
+  --color-guide-icon: var(--palette-lavender);
+
+  /* Status colors: red for errors and green for success. Neutral information uses the purple of the platform.
+     The main color is used for text, for example error messages, and has a contrast of at least 4.5:1.
+     The icon color is a bit lighter and is used for icons, for example in toasts.
+     The light color is a background, for example behind an icon, and the icon on it has a contrast of at least 3:1 */
+  --color-error: var(--palette-red-dark);
+  --color-error-icon: var(--palette-red);
+  --color-error-light: var(--palette-red-light);
+  --color-success: var(--palette-green-dark);
+  --color-success-icon: var(--palette-green);
+  --color-success-light: var(--palette-green-light);
+
+  /* The see-through yellow tape on the info cards and notes */
+  --color-tape: var(--palette-yellow-see-through);
+
+  /* The yellow notes on roadmap details */
+  --color-note: var(--palette-yellow-light);
+  --color-note-border: var(--palette-yellow);
+
+  /* The dark, see-through layer behind a modal */
+  --color-overlay: var(--palette-black-see-through);
+
+  /* Shadows */
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-spread: 0 8px 90px rgba(0, 0, 0, 0.091);
+  --shadow-strong: 0 10px 25px rgba(0, 0, 0, 0.145);
+
+  /* Fonts loaded from Google Fonts above */
+  --font-heading: "Wix Madefor Display", sans-serif;
+  --font-body: "Wix Madefor Text", sans-serif;
+
+  /* 14, 16, 18, 20, 24, 28 and 36px at the default browser size */
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-section: 1.5rem;
+  --font-size-h3: 1.25rem;
+  --font-size-h4: 1.125rem;
+  --font-size-title-mobile: 28px;
+  --font-size-title: 1.75rem;
+  --font-size-display: 2.25rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-body: 1.5;
+  --line-height-heading: 1.15;
+
+  /* Spacing */
+  --heading-spacing: 10px;
+  --heading-spacing-small: 5px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* Rounded corners */
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
+  --radius-pill: 999px;
+}

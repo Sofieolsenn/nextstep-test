@@ -1,0 +1,22 @@
+/* The list of resources, with a line above it */
+.resources {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+/* "All resources · 6" */
+.resources-count {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-regular);
+}
+
+/* The cards side by side. auto-fit puts as many cards on a row as there is room for
+   (at least 260px each), so they move under each other on small screens by themselves.
+   The space between the rows leaves room for the tape */
+.resources-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3xl) var(--space-2xl);
+  margin-top: var(--space-2xl);
+}

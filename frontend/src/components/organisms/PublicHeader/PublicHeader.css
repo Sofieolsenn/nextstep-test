@@ -1,0 +1,64 @@
+/* The logo on the left, and log in and sign up on the right.
+   It stays at the top of the screen when the page scrolls.
+   z-index keeps it above the content that scrolls under it */
+.public-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-2xl);
+}
+
+/* The logo box and the name side by side */
+.public-header-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+/* A gray box with a soft shadow as a placeholder for the logo */
+.public-header-logo-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-large);
+  background-color: var(--color-placeholder-dark);
+  box-shadow: var(--shadow-soft);
+}
+
+.public-header-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+/* margin-left: auto pushes log in and sign up to the right */
+.public-header-account {
+  margin-left: auto;
+}
+
+/* The text link "Log in" */
+.public-header-link {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+/* Phones: less space and a smaller button, so everything fits on one line */
+@media (max-width: 500px) {
+  .public-header {
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  /* A smaller button, so it fits next to the logo and "Log in" */
+  .public-header .button {
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-small);
+  }
+}

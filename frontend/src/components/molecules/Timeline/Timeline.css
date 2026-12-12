@@ -1,0 +1,112 @@
+/* Around the white box. If the screen is too narrow, the whole white box scrolls sideways */
+.timeline-scroll {
+  overflow-x: auto;
+}
+
+/* The white box with all the steps side by side.
+   min-width keeps it wide enough for all steps, so it scrolls instead of getting squeezed.
+   min-height is the height of the timeline with its steps. Before the steps arrive from Flask, the box is empty,
+   so without it, the box would grow when the steps arrive and push everything under it down (a layout shift) */
+.timeline {
+  min-width: 900px;
+  min-height: 162px;
+  display: flex;
+  list-style: none;
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+}
+
+/* One step: the circle, the title and the status, centered */
+.timeline-step {
+  position: relative;
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The title of the step */
+.timeline-title {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+}
+
+/* The status text under the title */
+.timeline-status {
+  font-size: 0.75rem;
+  color: var(--color-text);
+}
+
+/* The line from this circle to the next one. Gray by default */
+.timeline-line {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-timeline-line);
+}
+
+/* The line from step 01 up to the current step. The same color as the Completed circles */
+.timeline-line-filled {
+  background-color: var(--color-timeline-line-filled);
+}
+
+/* The shape of the circle. It is above the line.
+   The circle is a link, so text-decoration: none removes the line under the number */
+.timeline-circle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+}
+
+/* Completed: all tasks in the step are done */
+.timeline-circle-completed {
+  background-color: var(--color-timeline-circle-completed);
+  color: var(--color-timeline-circle-completed-text);
+}
+
+/* Current: the first step that is not completed */
+.timeline-circle-current {
+  background-color: var(--color-timeline-circle-current);
+  color: var(--color-timeline-circle-current-text);
+}
+
+/* Up next: the next step after Current that is not completed */
+.timeline-circle-up_next {
+  background-color: var(--color-timeline-circle-upcoming);
+  color: var(--color-timeline-circle-upcoming-text);
+}
+
+/* Available: all other steps that are not completed */
+.timeline-circle-available {
+  background-color: var(--color-timeline-circle-upcoming);
+  color: var(--color-timeline-circle-upcoming-text);
+}
+
+/* The hint under the timeline. Hidden on computers, where the whole timeline fits */
+.timeline-hint {
+  display: none;
+  margin-top: var(--space-sm);
+  font-size: 0.75rem;
+}
+
+/* Tablets and phones: show the hint, because the timeline scrolls */
+@media (max-width: 1024px) {
+  .timeline-hint {
+    display: block;
+  }
+}

@@ -1,0 +1,38 @@
+/* "About this platform" and the info cards */
+.dashboard-about {
+  margin-top: var(--space-4xl);
+}
+
+/* The small heading above the text, in capital letters */
+.dashboard-label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.dashboard-about-text {
+  max-width: 600px;
+}
+
+/* The info cards side by side. auto-fit puts as many cards on a row as there is room for
+   (between 240px and 320px each), so they move under each other on small screens by themselves,
+   and they do not get too wide on big screens.
+   The extra space between the rows leaves room for the tape */
+.dashboard-info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+  gap: var(--space-3xl);
+  margin-top: var(--space-3xl);
+}
+
+/* A gray circle above the welcome, as a placeholder for the user's avatar later */
+.dashboard-avatar {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-placeholder);
+}

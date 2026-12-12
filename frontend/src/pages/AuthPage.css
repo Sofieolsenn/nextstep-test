@@ -1,0 +1,110 @@
+/* Shared by the login page and the signup page */
+
+/* The whole page, with the dotted background like the landing page */
+.auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-image: radial-gradient(var(--color-dots) 1px, transparent 1px);
+  background-size: var(--dot-spacing) var(--dot-spacing);
+}
+
+/* The card in the middle of the page. gap is the space to the notes on the signup page */
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+
+/* The signup page: the form and the notes start at the same top line */
+.auth-main-with-notes {
+  align-items: flex-start;
+}
+
+/* The notes next to the form on the signup page, under each other */
+.auth-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Tablets and phones: the notes go under the form */
+@media (max-width: 1024px) {
+  .auth-main {
+    flex-direction: column;
+  }
+
+  /* Under each other, align-items decides the left and right position, so center them again */
+  .auth-main-with-notes {
+    align-items: center;
+  }
+
+  .auth-notes {
+    max-width: 440px;
+  }
+}
+
+/* The white card with the title, the text, the form and the link */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-2xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-spread);
+}
+
+.auth-title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* The text under the title. max-width keeps the lines short */
+.auth-subtitle {
+  max-width: 300px;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+
+/* A very subtle line between the text and the form */
+.auth-divider {
+  margin: 0 0 30px;
+  border: none;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* The button in the form fills the width, like the fields, with a bit more space above it */
+.auth-card .button {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+/* "Don't have a user? Sign up here." under the form */
+.auth-card .auth-switch {
+  margin: var(--space-xl) 0 0;
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+/* The link has the same small size as the text around it. Without it, the global link style makes it bigger */
+.auth-switch a {
+  color: var(--color-heading);
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Phones: less space around the form inside the card */
+@media (max-width: 500px) {
+  .auth-card {
+    padding: var(--space-xl);
+  }
+}
