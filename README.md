@@ -131,29 +131,16 @@ You can skip this step if you don't have an authenticator app.
 
 Open **Roadmap → Details** and select **Step 3**.
 
-<br>
-
 Check off a few tasks.
-
-<br>
 
 Log out and then log back in.
 
 If you enabled two-factor authentication, enter a new one-time code when prompted.
 
-<br>
-
-Return to **Step 3**.
-
-<br>
-
 **Expected result:** Your completed tasks should still be checked.
 
-<br>
 
 ---
-
-<br>
 
 ### If Something Goes Wrong
 
@@ -163,21 +150,15 @@ If something doesn't work or feels unclear, please note:
 - What you expected to happen.
 - What actually happened.
 
-<br>
-
 You can share this information in the feedback form.
 
-<br>
 
 ---
 
-<br>
 
 ## How to Stop the Application
 
 Press `Ctrl+C` in the terminal.
-
-<br>
 
 Then run:
 
